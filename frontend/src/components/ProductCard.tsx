@@ -1,0 +1,6 @@
+import { Heart, ShoppingBag } from 'lucide-react';
+import type { Product } from '../types';
+export default function ProductCard({product,onOpen,onAdd}:{product:Product;onOpen:()=>void;onAdd:()=>void}){
+ const price=product.discountPrice ?? product.price; const off=product.discountPrice?Math.round((1-product.discountPrice/product.price)*100):0;
+ return <article className="product-card"><button className="product-image-wrap" onClick={onOpen}><img src={product.images?.[0]} alt={product.name}/>{off>0&&<span className="discount">{off}% OFF</span>}<span className="heart"><Heart size={17}/></span></button><div className="product-meta"><span className="eyebrow">{product.brand||'iNexa'} · {product.productType||product.category}</span><h3 onClick={onOpen}>{product.name}</h3><div className="rating">★ {product.rating?.toFixed(1)} <span>({product.reviewCount||0})</span></div><div className="product-bottom"><div><strong>Rs. {price.toLocaleString()}</strong>{product.discountPrice&&<del>Rs. {product.price.toLocaleString()}</del>}</div><button className="icon-btn" onClick={onAdd} aria-label="Add to cart"><ShoppingBag size={18}/></button></div>{product.stock<=3&&product.stock>0&&<small className="stock-warn">Only {product.stock} left</small>}{product.stock===0&&<small className="out-stock">Out of stock</small>}</div></article>
+}

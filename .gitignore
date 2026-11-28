@@ -1,0 +1,38 @@
+# Java / Maven
+target/
+*.class
+
+# Node
+node_modules/
+dist/
+.env
+
+# IDE
+.idea/
+*.iml
+.vscode/
+
+# OS
+.DS_Store
+
+# Logs
+*.log
+
+# Environment files and secrets
+**/.env
+**/.env.*
+!**/.env.example
+
+# Dependencies and build output
+**/node_modules/
+**/target/
+**/dist/
+**/build/
+
+# Uploaded media files (keep folder, exclude media)
+uploads/*
+!uploads/.gitkeep
+
+# Backend uploaded media
+backend/uploads/*
+!backend/uploads/.gitkeep
