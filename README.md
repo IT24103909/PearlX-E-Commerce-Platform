@@ -1,4 +1,4 @@
-# iNexa — Premium iPhone & Accessories Store
+# PearlX — Premium iPhone & Accessories Store
 
 A full-stack starter e-commerce application built with **Spring Boot + MongoDB + React + Vite**.
 
